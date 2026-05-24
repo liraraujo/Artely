@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from supabase import create_client, Client 
 
-app = FastAPI(title="MindCreate API")
+app = FastAPI(title="Artely API")
 
 url: str = "https://gwkdemqqjevvmfffqqdi.supabase.co"
 key: str = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd3a2RlbXFxamV2dm1mZmZxcWRpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkxMzg2NjEsImV4cCI6MjA5NDcxNDY2MX0.AbdJPoWg_kSbC6nHQItsN7a9qJb4VQLE6vwYLJG8ap0"

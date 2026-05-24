@@ -1,6 +1,6 @@
-# MindCreate Backend 🚀
+# Artely Backend 🚀
 
-Esta é a API do **MindCreate**, desenvolvida em **Python** utilizando o framework **FastAPI** e integrada com o banco de dados **Supabase**.
+Esta é a API do **Artely**, desenvolvida em **Python** utilizando o framework **FastAPI** e integrada com o banco de dados **Supabase**.
 
 ## 🛠️ Tecnologias Utilizadas
 - **Python 3**
@@ -15,7 +15,7 @@ Certifique-se de ter o Python 3 instalado em sua máquina.
 
 1. **Navegue até a pasta do backend:**
    ```bash
-   cd mindcreate-backend
+   cd artely-backend
    ```
 
 2. **Crie um ambiente virtual (venv) se ainda não tiver um:**
@@ -48,8 +48,8 @@ Certifique-se de ter o Python 3 instalado em sua máquina.
    ```
 
 6. **Acesse no navegador:**
-   - **API:** [http://127.0.5.1:8000/](http://127.0.5.1:8000/)
-   - **Documentação interativa (Swagger UI):** [http://127.0.5.1:8000/docs](http://127.0.5.1:8000/docs)
+   - **API:** [http://127.0.0.1:8000/](http://127.0.0.1:8000/)
+   - **Documentação interativa (Swagger UI):** [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 ## 📌 Endpoints Disponíveis
 
