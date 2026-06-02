@@ -21,7 +21,7 @@ export default function PixScreen({ navigation }) {
 
       <View style={styles.qrContainer}>
         <Image
-          source={require("../../assets/CodePix.png")}
+          source={require("../../../assets/CodePix.png")}
           style={styles.qrcode}
         />
       </View>

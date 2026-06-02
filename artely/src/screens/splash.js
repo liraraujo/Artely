@@ -1,9 +1,8 @@
 import React, { useEffect } from "react";
-import { NavigationContainer } from "@react-navigation/native";
+import { View } from "react-native";
 import * as SplashScreen from "expo-splash-screen";
-import Rotas from "./rotas";
 
-export default function App() {
+export default function SplashScreenComponent() {
   useEffect(() => {
     let mounted = true;
     const run = async () => {
@@ -18,9 +17,5 @@ export default function App() {
     return () => { mounted = false; };
   }, []);
 
-  return (
-    <NavigationContainer>
-      <Rotas />
-    </NavigationContainer>
-  );
+  return <View />;
 }

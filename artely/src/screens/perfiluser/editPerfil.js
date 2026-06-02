@@ -13,8 +13,9 @@ import * as ImagePicker from 'expo-image-picker';
 import { Ionicons } from '@expo/vector-icons';
 
 
+const usuario = { nome: 'Mock User', bio: 'Bio mock', imagem: '', uid: 'mock-user-123' };
+
 export default function EditPerfil({ navigation }) {
-  const usuario = { nome: 'Mock User', bio: 'Bio mock', imagem: '', uid: 'mock-user-123' };
 
   const [nome, setNome] = useState(usuario?.nome || '');
   const [username, setUsername] = useState('');
@@ -61,10 +62,8 @@ export default function EditPerfil({ navigation }) {
         updateData.profileImageBase64 = profileImageBase64;
       }
   
-      console.log('Perfil salvo mockado!', updateData);
       navigation.navigate('Perfil');
     } catch (error) {
-      console.error('Erro ao salvar perfil mock:', error);
     }
   };
   

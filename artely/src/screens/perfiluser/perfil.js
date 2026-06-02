@@ -12,8 +12,9 @@ import {
 
 const { width } = Dimensions.get('window');
 
+const usuario = { uid: 'mock-user-123', nome: 'Mock User', username: 'mockuser', bio: 'Bio mock', imagem: '' };
+
 export default function ProfileScreen({ navigation, route }) {
-  const usuario = { uid: 'mock-user-123', nome: 'Mock User', username: 'mockuser', bio: 'Bio mock', imagem: '' };
   
   // Estados
   const [viewedUserId, setViewedUserId] = useState('');
@@ -39,16 +40,11 @@ export default function ProfileScreen({ navigation, route }) {
 
   // 🔄 Effect para carregar usuário
   useEffect(() => {
-    console.log('👤 Estado do usuario:', usuario ? 'Carregado' : 'Carregando...');
-    console.log(usuario.imagem) // undefined
-;
     if (usuario?.uid) {
       const newViewedUserId = route.params?.userId || usuario.uid;
       setViewedUserId(newViewedUserId);
       setIsUserReady(true);
-      console.log('✅ Usuario carregado, viewedUserId:', newViewedUserId);
     } else if (usuario === null) {
-      console.log('❌ Usuario não autenticado');
       setIsUserReady(true);
     }
   }, [usuario, route.params?.userId]);
@@ -56,8 +52,6 @@ export default function ProfileScreen({ navigation, route }) {
   // 🔄 Effect para buscar dados
   useEffect(() => {
     if (!isUserReady || !viewedUserId) return;
-
-    console.log('🔄 Buscando dados para:', viewedUserId);
     
     if (!isOwnProfile) {
       loadOtherUserData();

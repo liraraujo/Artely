@@ -8,7 +8,7 @@ import ComprasScreen from '../screens/compra/compras';
 import Chatscreen from '../screens/perfiluser/chat';
 import Perfilscreen from '../screens/perfiluser/perfil';
 import Projetosscreen from '../screens/projetos/projetos';
-import CriarConta from '../screens/perfiluser/CreatCont';
+import CriarConta from '../screens/perfiluser/criarcont';
 import ProjetoScreen from '../screens/projetos/projeto';
 import Login from '../screens/perfiluser/login';
 import Meusprod from '../screens/loja/meusprodutos';

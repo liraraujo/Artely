@@ -36,18 +36,10 @@ export default function Telainicial({ navigation }) {
     { id: '3', title, image },
   ];
 
-  // Função para buscar todos os posts (Mock)
   const getAllPosts = async () => {
-    try {
-      console.log('🔄 Buscando posts mockados...');
-      return [];
-    } catch (error) {
-      console.error('❌ Erro ao buscar posts mockados:', error);
-      return [];
-    }
+    return [];
   };
 
-  // Carregar usuário atual (Mock)
   const loadCurrentUser = async () => {
     try {
       setUsuario({
@@ -56,7 +48,6 @@ export default function Telainicial({ navigation }) {
         imagem: null,
       });
     } catch (error) {
-      console.error('❌ Erro ao carregar usuário:', error);
     }
   };
 
@@ -68,7 +59,6 @@ export default function Telainicial({ navigation }) {
       const shuffledPosts = [...allPosts].sort(() => Math.random() - 0.5);
       setPosts(shuffledPosts.slice(0, 10));
     } catch (error) {
-      console.error('Erro ao carregar posts:', error);
     } finally {
       setLoading(false);
       setRefreshing(false);

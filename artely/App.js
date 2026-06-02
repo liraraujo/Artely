@@ -3,7 +3,7 @@ import { StatusBar } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Login from './src/screens/perfiluser/login';
-import Cad from './src/screens/perfiluser/CreatCont';
+import Cad from './src/screens/perfiluser/criarcont';
 import Rotas from './src/navigation/rotas';
 
 const Stack = createNativeStackNavigator();

@@ -18,8 +18,9 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { gerarId } from '../../utils/gerarId';
 import { Ionicons } from '@expo/vector-icons';
 
+const usuario = { uid: 'mock-user-123' };
+
 export default function Projetoscreen({ navigation }) {
-  const usuario = { uid: 'mock-user-123' };
 
   const [image, setImage] = useState(null);
   const [nomeP, setNomeP] = useState('');
@@ -34,18 +35,9 @@ export default function Projetoscreen({ navigation }) {
   const [filtroUrgencia, setFiltroUrgencia] = useState('todos');
   const projetoId = gerarId();
 
-  // Função para buscar os projetos do usuário no Firestore (Mock)
   const fetchProjetos = async () => {
     if (!usuario?.uid) return;
-
-    try {
-      console.log('🔍 Buscando projetos mockados para usuário:', usuario.uid);
-      const projetosData = []; // Mock: lista vazia inicial
-      setProjetos(projetosData);
-    } catch (error) {
-      console.error('Erro ao buscar projetos:', error);
-      Alert.alert('Erro', 'Não foi possível carregar os projetos');
-    }
+    setProjetos([]);
   };
 
   useEffect(() => {
@@ -108,32 +100,24 @@ export default function Projetoscreen({ navigation }) {
           id: projetoId,
         };
 
-        console.log('➕ Criando novo projeto mock:', novoProjeto);
-        
-        // Adiciona localmente no mock
         setProjetos(prev => [...prev, novoProjeto]);
 
-        // Fechar modal primeiro
         setNomeP('');
         setDataFormatada('');
         setTipoProjeto('');
         setImage(null);
         setModalVisivel(false);
         
-        // Navegar para a tela correta baseada no tipo de projeto
         const tipo = tipoProjeto.toLowerCase();
-        console.log('📍 Tipo processado para navegação:', tipo);
         
         if (tipo.includes('crochê') || tipo.includes('croche')) {
           navigation.navigate('Projeto', { projeto: novoProjeto });
         } else if (tipo.includes('desenho')) {
           navigation.navigate('ProjetoD', { projeto: novoProjeto });
         } else {
-          // Caso padrão se não for nenhum dos dois
           Alert.alert('Sucesso', 'Projeto criado com sucesso!');
         }
       } catch (error) {
-        console.error('Erro ao salvar projeto mock:', error);
         Alert.alert('Erro', 'Erro ao salvar projeto, tente novamente.');
       }
     } else {
@@ -155,11 +139,9 @@ export default function Projetoscreen({ navigation }) {
           style: 'destructive',
           onPress: async () => {
             try {
-              // Mock da exclusão
               setProjetos((prev) => prev.filter((p) => p.id !== id));
               Alert.alert('Sucesso', 'Projeto excluído com sucesso!');
             } catch (error) {
-              console.error('Erro ao excluir projeto:', error);
               Alert.alert('Erro', 'Erro ao excluir projeto. Tente novamente.');
             }
           },
@@ -170,22 +152,13 @@ export default function Projetoscreen({ navigation }) {
   };
 
   const abrirProjeto = (item) => {
-    console.log('🚀 Abrindo projeto COMPLETO:', item);
-    console.log('📌 Tipo de projeto:', item.tipoProjeto);
-    console.log('📌 ID do projeto:', item.id);
-    
-    // Garantir que tipoProjeto existe
     const tipo = item.tipoProjeto ? item.tipoProjeto.toLowerCase() : '';
-    console.log('📍 Tipo processado:', tipo);
     
     if (tipo.includes('crochê') || tipo.includes('croche')) {
-      console.log('➡️ Indo para tela de Crochê (Projeto)');
       navigation.navigate('Projeto', { projeto: item });
     } else if (tipo.includes('desenho')) {
-      console.log('➡️ Indo para tela de Desenho (ProjetoD)');
       navigation.navigate('ProjetoD', { projeto: item });
     } else {
-      console.log('⚠️ Tipo desconhecido:', tipo);
       Alert.alert('Atenção', `Tipo de projeto não reconhecido: ${item.tipoProjeto || 'Não definido'}`);
     }
   };
@@ -331,48 +304,6 @@ export default function Projetoscreen({ navigation }) {
   return (
     <SafeAreaView style={styles.main}>
       {/* Filtros de urgência */}
-      <View style={styles.filtroContainer}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-          <TouchableOpacity
-            style={[styles.filtroBtn, filtroUrgencia === 'todos' && styles.filtroBtnAtivo]}
-            onPress={() => setFiltroUrgencia('todos')}
-          >
-            <Text style={[styles.filtroTexto, filtroUrgencia === 'todos' && styles.filtroTextoAtivo]}>
-              Todos
-            </Text>
-          </TouchableOpacity>
-          
-          <TouchableOpacity
-            style={[styles.filtroBtn, filtroUrgencia === 'urgente' && styles.filtroBtnUrgente]}
-            onPress={() => setFiltroUrgencia('urgente')}
-          >
-            <Ionicons name="warning-outline" size={16} color={filtroUrgencia === 'urgente' ? '#fff' : '#ff4444'} />
-            <Text style={[styles.filtroTexto, filtroUrgencia === 'urgente' && styles.filtroTextoAtivo]}>
-              Urgentes
-            </Text>
-          </TouchableOpacity>
-          
-          <TouchableOpacity
-            style={[styles.filtroBtn, filtroUrgencia === 'medio' && styles.filtroBtnMedio]}
-            onPress={() => setFiltroUrgencia('medio')}
-          >
-            <Ionicons name="alert-outline" size={16} color={filtroUrgencia === 'medio' ? '#fff' : '#ff9800'} />
-            <Text style={[styles.filtroTexto, filtroUrgencia === 'medio' && styles.filtroTextoAtivo]}>
-              Médios
-            </Text>
-          </TouchableOpacity>
-          
-          <TouchableOpacity
-            style={[styles.filtroBtn, filtroUrgencia === 'normal' && styles.filtroBtnNormal]}
-            onPress={() => setFiltroUrgencia('normal')}
-          >
-            <Ionicons name="time-outline" size={16} color={filtroUrgencia === 'normal' ? '#fff' : '#ffd600'} />
-            <Text style={[styles.filtroTexto, filtroUrgencia === 'normal' && styles.filtroTextoAtivo]}>
-              Normais
-            </Text>
-          </TouchableOpacity>
-        </ScrollView>
-      </View>
 
       <View style={styles.semanaContainer}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
@@ -454,7 +385,7 @@ export default function Projetoscreen({ navigation }) {
               <Image
                 style={styles.image}
                 source={
-                  image ? { uri: image } : require('../../assets/no-image.jpg')
+                  image ? { uri: image } : require('../../../assets/no-image.jpg')
                 }
               />
               <View style={styles.imageOverlay}>

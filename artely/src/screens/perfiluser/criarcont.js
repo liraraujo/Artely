@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, SafeAreaView, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image, SafeAreaView, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -10,7 +10,6 @@ const CadastroScreen = () => {
   const navigation = useNavigation();
 
   async function handleCadastro() {
-    console.log("Usuário registrado mock!");
     navigation.navigate("Login");
   }
 
@@ -26,8 +25,12 @@ const CadastroScreen = () => {
         keyboardVerticalOffset={Platform.OS === "ios" ? 64 : 0}
       >
         <ScrollView contentContainerStyle={styles.contentContainer}>
+           <Image
+            source={require('../../../assets/artely logo.png')}
+            style={styles.logo}
+            resizeMode="contain"
+          />
           <Text style={styles.title}>Criar Conta</Text>
-
           <View style={styles.inputContainer}>
             <Ionicons name="person-outline" size={20} color="#8B0000" style={styles.inputIcon} />
             <TextInput
@@ -62,16 +65,14 @@ const CadastroScreen = () => {
               secureTextEntry
             />
           </View>
-
-          <TouchableOpacity style={styles.loginButton} onPress={handleLoginPress}>
-            <Text style={styles.loginButtonText}>Já possui uma conta? Log in aqui.</Text>
-          </TouchableOpacity>
-
           <View style={styles.buttonContainer}>
             <TouchableOpacity style={styles.button} onPress={handleCadastro}>
               <Text style={styles.buttonText}>Cadastrar</Text>
               <Ionicons name="arrow-forward" size={20} color="#fff" />
             </TouchableOpacity>
+            <TouchableOpacity style={styles.loginButton} onPress={handleLoginPress}>
+            <Text style={styles.loginButtonText}>Já possui uma conta? Log in aqui.</Text>
+          </TouchableOpacity>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -97,8 +98,8 @@ const styles = StyleSheet.create({
     fontSize: 36,
     fontWeight: '800',
     color: '#8B0000',
-    marginBottom: 40,
-    marginTop: 50,
+    marginBottom: 5,
+    marginTop: 10,
     letterSpacing: 1,
     textShadowColor: 'rgba(139, 0, 0, 0.2)',
     textShadowOffset: { width: 2, height: 2 },
@@ -109,16 +110,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     backgroundColor: '#fff',
-    borderRadius: 16,
     paddingHorizontal: 16,
-    marginTop: 16,
-    borderWidth: 2,
-    borderColor: '#8B0000',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    borderRadius: 3,
+    marginBottom: 20,  },
+    inputIcon: {
+    marginRight: 12,
   },
   inputIcon: {
     marginRight: 12,
@@ -137,18 +133,14 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   button: {
-    width: '100%',
+     width: '100%',
     backgroundColor: '#8B0000',
-    borderRadius: 16,
+    borderRadius: 3,
     padding: 20,
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 6,
+    marginTop: 10,
   },
   buttonText: {
     color: '#fff',
@@ -167,6 +159,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     textAlign: 'center',
+  },
+  logo: {
+    width: 200,
+    height: 200,
+    marginBottom: 5,
+    marginTop: 80,
   },
 });
 

@@ -13,8 +13,6 @@ dayjs.extend(utc);
 export default function ProjetoD({ route, navigation }) {
   const { projeto } = route.params;
   
-  console.log('🎨 Tela de DESENHO - Projeto recebido:', projeto);
-
   const [image, setImage] = useState(projeto.image || '');
   const [nomeP, setNomeP] = useState(projeto.nomeP || '');
   const [notes, setNotes] = useState(projeto.anotacoes || '');
@@ -65,17 +63,10 @@ export default function ProjetoD({ route, navigation }) {
 
   // Função para atualizar projeto
   const atualizarProjeto = useCallback(async (dados) => {
-    try {
-      console.log('🔄 Atualizando projeto de desenho:', projeto.projetoId, 'com dados:', dados);
-      // Mock da atualização no Firebase
-      console.log('✅ Projeto atualizado com sucesso');
-    } catch (error) {
-      console.error('❌ Erro ao atualizar projeto:', error);
-      Alert.alert('Erro', 'Não foi possível atualizar o projeto');
-    }
-  }, [projeto.projetoId]);
+    // Atualização local
+  }, []);
 
-  // Atualiza tempo no Firestore enquanto cronômetro está ativo
+  // Atualiza tempo localmente enquanto cronômetro está ativo
   useEffect(() => {
     if (!iniciado) return;
 

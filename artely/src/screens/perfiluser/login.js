@@ -6,7 +6,8 @@ import {
   TouchableOpacity,
   StyleSheet,
   SafeAreaView,
-  Alert
+  Alert, 
+  Image
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -20,13 +21,19 @@ export default function LoginScreen({ navigation }) {
       return;
     }
 
-    // Navegação mockada sem Firebase
+    // Navegação mockada
     navigation.navigate("Rotas");
   }
 
   return (
     <SafeAreaView style={styles.background}>
       <View style={styles.container}>
+      
+        <Image
+          source={require('../../../assets/artely logo.png')}
+          style={styles.logo}
+          resizeMode="contain"
+        />
         <Text style={styles.title}>Login</Text>
         <Text style={styles.message}>Entre para explorar a nossa comunidade!</Text>
 
@@ -54,16 +61,17 @@ export default function LoginScreen({ navigation }) {
           />
         </View>
 
+        
+
+        <TouchableOpacity style={styles.button} onPress={handleLogin}>
+          <Text style={styles.buttonText}>Entrar</Text>
+          <Ionicons name="arrow-forward" size={20} color="#fff" />
+        </TouchableOpacity>
         <TouchableOpacity 
           style={styles.registerLink} 
           onPress={() => navigation.navigate('Cadastro')}
         >
           <Text style={styles.registerText}>Não tem conta? Cadastre-se aqui.</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.button} onPress={handleLogin}>
-          <Text style={styles.buttonText}>Entrar</Text>
-          <Ionicons name="arrow-forward" size={20} color="#fff" />
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -86,8 +94,8 @@ const styles = StyleSheet.create({
     fontSize: 36,
     fontWeight: '800',
     color: '#8B0000',
-    marginBottom: 12,
-    marginTop: 50,
+    marginBottom: 5,
+    marginTop: 10,
     letterSpacing: 1,
     textShadowColor: 'rgba(139, 0, 0, 0.2)',
     textShadowOffset: { width: 2, height: 2 },
@@ -105,18 +113,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     backgroundColor: '#fff',
-    borderRadius: 16,
     paddingHorizontal: 16,
-    marginBottom: 20,
-    borderWidth: 2,
-    borderColor: '#8B0000',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-  },
-  inputIcon: {
+    borderRadius: 3,
+    marginBottom: 20,  },
+    inputIcon: {
     marginRight: 12,
   },
   input: {
@@ -129,27 +129,28 @@ const styles = StyleSheet.create({
   registerLink: {
     marginTop: 20,
     padding: 12,
+  
   },
   registerText: {
     color: '#8B0000',
     fontSize: 16,
     fontWeight: '600',
     textAlign: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
   },
   button: {
     width: '100%',
     backgroundColor: '#8B0000',
-    borderRadius: 16,
+    borderRadius: 3,
     padding: 20,
     alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'center',
     marginTop: 30,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 6,
   },
   buttonText: {
     color: '#fff',
@@ -157,5 +158,11 @@ const styles = StyleSheet.create({
     fontSize: 18,
     marginRight: 8,
     letterSpacing: 0.5,
+  },
+  logo: {
+    width: 200,
+    height: 200,
+    marginBottom: 5,
+    marginTop: 80,
   },
 });
